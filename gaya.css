@@ -295,3 +295,10 @@ footer img { width: 240px; }
 .i-p:checked ~ .ruang { --kain: #1b3f9c; } .i-p:checked ~ .ruang .o-p { display: grid; } .i-p:checked ~ .ruang .l-p { background: #fff3d6; opacity: 1; } .i-p:focus-visible ~ .ruang .l-p { outline: 3px solid #fff; outline-offset: 3px; }
 .i-u:checked ~ .ruang { --kain: #4a2a80; } .i-u:checked ~ .ruang .o-u { display: grid; } .i-u:checked ~ .ruang .l-u { background: #fff3d6; opacity: 1; } .i-u:focus-visible ~ .ruang .l-u { outline: 3px solid #fff; outline-offset: 3px; }
 .i-t:checked ~ .ruang { --kain: #1a5c38; } .i-t:checked ~ .ruang .o-t { display: grid; } .i-t:checked ~ .ruang .l-t { background: #fff3d6; opacity: 1; } .i-t:focus-visible ~ .ruang .l-t { outline: 3px solid #fff; outline-offset: 3px; }
+
+/* Kembali dari Google */
+.masuk [hidden] { display: none; }
+.masuk header img { display: block; width: min(280px, 60vw); height: auto; margin-inline: auto; }
+.masuk main { text-align: center; }
+.masuk main .tombol { width: fit-content; min-width: 220px; min-height: 64px; justify-content: center; margin: 26px auto 0; }
+.masuk .angka { margin: 18px 0 0; font: 700 64px/1 Philosopher, serif; color: var(--emas); letter-spacing: .06em; }
