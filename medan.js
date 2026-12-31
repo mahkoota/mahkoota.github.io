@@ -15,7 +15,7 @@
     document.querySelector('label[for="' + r.id + '"]').addEventListener('pointerenter', function () { siapkan(i); });
   });
   // Pilihan aslinya tidak ikut posisi halaman, jadi untuk pemakai keyboard petaknya yang dibawa ke layar.
-  Array.prototype.forEach.call(document.querySelectorAll('.pilih input, .jelajah > input'), function (r) {
+  Array.prototype.forEach.call(document.querySelectorAll('.pilih input, .jelajah > input, .pasang > input'), function (r) {
     r.addEventListener('focus', function () { if (r.matches(':focus-visible')) document.querySelector('label[for="' + r.id + '"]').scrollIntoView({ block: 'nearest' }); });
   });
   dadu.hidden = false;
