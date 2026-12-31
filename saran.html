@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self'; media-src 'self'; style-src 'self'; font-src 'self'; connect-src https://workat.mokupoku.com; base-uri 'none'; form-action https://workat.mokupoku.com">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kirim saran | Mahkoota: Royal Legacy</title>
+<meta name="description" content="Kirim saran atau laporkan masalah di game Mahkoota: Royal Legacy.">
+<meta name="robots" content="nofollow">
+<meta name="theme-color" content="#1a130e">
+<link rel="canonical" href="https://mahkoota.github.io/saran.html">
+<link rel="icon" type="image/png" sizes="48x48" href="aset/ikon-48.png?v=868dfa71">
+<link rel="apple-touch-icon" href="aset/ikon-192.png?v=5907b325">
+<link rel="preload" href="aset/philosopher-bold.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="aset/firasans-regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="gaya.css?v=6da44891">
+<script src="saran.js?v=afc5c337" defer></script>
+</head>
+<body class="surat">
+<header><a href="./"><img src="aset/logo.svg?v=60e458ef" width="916" height="182" alt="Mahkoota: Royal Legacy, ke halaman depan"></a></header>
+<main>
+<h1>Kirim saran</h1>
+<p>Ceritakan yang seru, yang membingungkan, atau yang rusak. Pesanmu langsung sampai ke pembuat game.</p>
+<p class="kabar" id="terkirim" tabindex="-1">Terima kasih! Pesanmu sudah sampai.</p>
+<p class="kabar salah" id="gagal" tabindex="-1">Pesan belum terkirim. Coba lagi beberapa menit lagi.</p>
+<form id="saran" action="https://workat.mokupoku.com/saran" method="post" enctype="multipart/form-data">
+<fieldset><legend>Tentang apa?</legend>
+<label><input type="radio" name="jenis" value="saran" checked><span>Saran</span></label>
+<label><input type="radio" name="jenis" value="masalah"><span>Ada masalah</span></label>
+</fieldset>
+<div><label for="pesan">Pesanmu</label>
+<textarea id="pesan" name="pesan" rows="7" minlength="5" maxlength="2000" required></textarea></div>
+<div><label for="gambar">Gambar <small>boleh kosong, paling banyak 3</small></label>
+<input id="gambar" name="gambar[]" type="file" accept="image/jpeg,image/png,image/webp" multiple>
+<ul id="pratinjau"></ul></div>
+<div class="dua">
+<div><label for="perangkat">Main di mana? <small>boleh kosong</small></label>
+<select id="perangkat" name="perangkat"><option value="">Belum main</option><option value="android">Android</option><option value="mac">Mac</option><option value="windows">Windows</option><option value="linux">Linux / Steam Deck</option></select></div>
+<div><label for="kontak">Kontak <small>boleh kosong, kalau mau dibalas</small></label>
+<input id="kontak" name="kontak" type="text" maxlength="120" autocomplete="email"></div>
+</div>
+<p class="situs" aria-hidden="true"><label>Jangan diisi <input name="situs" type="text" tabindex="-1" autocomplete="off"></label></p>
+<button class="tombol" type="submit"><span><b>Kirim</b></span></button>
+<p class="kabar salah" id="galat" role="alert"></p>
+<p class="kecil">Yang disimpan hanya isi form ini. Data lokasi di dalam gambar dihapus.</p>
+</form>
+</main>
+<footer>
+<img src="aset/logo.svg?v=60e458ef" width="916" height="182" alt="" loading="lazy">
+<p>Versi alpha, download di mahkoota.github.io.</p>
+</footer>
+</body>
+</html>
