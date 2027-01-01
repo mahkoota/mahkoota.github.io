@@ -296,9 +296,39 @@ footer img { width: 240px; }
 .i-u:checked ~ .ruang { --kain: #4a2a80; } .i-u:checked ~ .ruang .o-u { display: grid; } .i-u:checked ~ .ruang .l-u { background: #fff3d6; opacity: 1; } .i-u:focus-visible ~ .ruang .l-u { outline: 3px solid #fff; outline-offset: 3px; }
 .i-t:checked ~ .ruang { --kain: #1a5c38; } .i-t:checked ~ .ruang .o-t { display: grid; } .i-t:checked ~ .ruang .l-t { background: #fff3d6; opacity: 1; } .i-t:focus-visible ~ .ruang .l-t { outline: 3px solid #fff; outline-offset: 3px; }
 
-/* Kembali dari Google */
-.masuk [hidden] { display: none; }
-.masuk header img { display: block; width: min(280px, 60vw); height: auto; margin-inline: auto; }
-.masuk main { text-align: center; }
-.masuk main .tombol { width: fit-content; min-width: 220px; min-height: 64px; justify-content: center; margin: 26px auto 0; }
-.masuk .angka { margin: 18px 0 0; font: 700 64px/1 Philosopher, serif; color: var(--emas); letter-spacing: .06em; }
+/* Kembali dari Google: desa waktu sore, lalu logo dan kabarnya di bawah */
+.masuk { min-height: 100svh; display: grid; grid-template-rows: minmax(150px, 1fr) auto; overflow-x: clip; }
+.senja { position: absolute; inset: 0 0 auto; height: min(68svh, 56vw); overflow: clip; }
+.senja img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; -webkit-mask-image: linear-gradient(#000 38%, #000a 62%, transparent); mask-image: linear-gradient(#000 38%, #000a 62%, transparent); }
+.senja::after { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 80% at 94% -8%, #ffb45c80, transparent 72%); mix-blend-mode: screen; animation: napas 7s ease-in-out infinite; }
+@keyframes napas { 50% { opacity: .35; } }
+.papan { grid-row: 2; position: relative; padding: 0 var(--tepi) max(36px, 7svh); text-align: center; }
+.masuk.surat header { padding: 0; }
+.masuk header img { width: min(460px, 78vw); height: auto; margin-inline: auto; filter: drop-shadow(0 2px 14px #1a130e); }
+.masuk main { display: grid; justify-items: center; min-height: 236px; align-content: start; margin: 30px auto 0; padding: 0; max-width: 480px; text-align: center; }
+.masuk h1 { margin-top: 16px; font-size: clamp(28px, 3.4vw, 36px); text-wrap: balance; }
+.masuk.surat h1 + p { margin: 8px auto 0; max-width: 38ch; font-size: 17px; text-wrap: balance; }
+.masuk .tombol { justify-content: center; width: min(340px, 100%); min-height: 64px; margin-top: 24px; border: 0; cursor: pointer; color: #2a1a08; background: linear-gradient(#fff0c9, #b9812f); }
+.masuk .tombol::before { background: linear-gradient(#f8d999, #dba243); }
+.masuk .tombol:hover::before { background: linear-gradient(#ffe6b0, #e6b055); }
+.masuk .tombol:active::before { background: #dba243; }
+.masuk .tombol:focus-visible { outline: none; background: #fff; }
+.masuk .tombol:focus-visible::before { inset: 5px; }
+.masuk .angka { margin: 18px 0 0; padding: 12px 34px 14px; font: 700 60px/1 Philosopher, serif; color: var(--emas); letter-spacing: .1em; text-indent: .1em; font-variant-numeric: lining-nums tabular-nums; border-block: 1px solid #b9812f80; }
+.tanda { width: 60px; height: 60px; fill: none; stroke: var(--emas); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+.tanda > * { display: none; }
+.tanda .lingkar { display: block; stroke-width: 2; opacity: .35; }
+.tanda .wajik { fill: var(--emas); stroke: none; transform-origin: center; }
+[data-keadaan="tunggu"] .wajik { display: block; animation: napas 1.8s ease-in-out infinite; }
+[data-keadaan="tunggu"] .putar { display: block; stroke-dasharray: 26 74; transform-origin: center; animation: putar 1.4s linear infinite; }
+[data-keadaan="masuk"] .lingkar { opacity: 1; }
+[data-keadaan="masuk"] .centang { display: block; stroke-width: 5; stroke-dasharray: 100; animation: gores .5s .1s ease-out backwards; }
+[data-keadaan="gagal"] .seru { display: block; stroke-width: 5; }
+[data-keadaan="tanya"] .tanda { display: none; }
+@keyframes putar { to { transform: rotate(1turn); } }
+@keyframes gores { from { stroke-dashoffset: 100; } }
+@media (max-width: 700px) {
+  .senja { height: min(66svh, 122vw); }
+  .senja img { object-position: 50% 0; }
+}
+@media (prefers-reduced-motion: reduce) { .masuk * { animation: none !important; } }

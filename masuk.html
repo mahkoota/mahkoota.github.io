@@ -10,12 +10,18 @@
 <meta name="theme-color" content="#1a130e">
 <link rel="icon" type="image/png" sizes="48x48" href="aset/ikon-48.png?v=868dfa71">
 <link rel="preload" href="aset/philosopher-bold.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="gaya.css?v=0bed5fe7">
-<script src="masuk.js?v=ade846fd" defer></script>
+<link rel="stylesheet" href="gaya.css?v=1b85cc29">
+<script src="masuk.js?v=e85fbf1d" defer></script>
 </head>
 <body class="surat masuk">
+<picture class="senja">
+<source media="(max-width: 700px)" srcset="aset/sore-hp.webp?v=207ffa5d" width="1000" height="1200">
+<img src="aset/sore.webp?v=7e4155d2" width="1800" height="945" alt="" fetchpriority="high">
+</picture>
+<div class="papan">
 <header><img src="aset/logo.svg?v=75de03d8" width="916" height="182" alt="Mahkoota: Royal Legacy, Babad Alas"></header>
 <main role="status" id="isi" data-pintu="https://workat.mokupoku.com/akun">
+<svg class="tanda" viewBox="0 0 64 64" aria-hidden="true"><circle class="lingkar" cx="32" cy="32" r="28"/><circle class="putar" cx="32" cy="32" r="28" pathLength="100"/><path class="wajik" d="M32 17Q35 29 43 32Q35 35 32 47Q29 35 21 32Q29 29 32 17Z"/><path class="centang" d="M20 33l8.500 8.500L45 24" pathLength="100"/><path class="seru" d="M32 18v17M32 44v.5"/></svg>
 <h1 id="judul">&hellip;</h1>
 <p id="teks"></p>
 <p class="angka" id="angka" hidden></p>
@@ -23,5 +29,6 @@
 <button class="tombol" id="yakin" type="button" hidden><span><b></b></span></button>
 <noscript><p>Nyalakan JavaScript lalu coba lagi. Turn on JavaScript and try again.</p></noscript>
 </main>
+</div>
 </body>
 </html>

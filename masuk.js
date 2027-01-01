@@ -12,18 +12,19 @@
   document.documentElement.lang = b.filter(function (x) { return KATA[x]; })[0] || 'en';
   history.replaceState(null, '', location.pathname);   // kodenya tidak tinggal di alamat dan riwayat
 
-  function tampil(judul, teks, angka, game, tombol, jalan) {
+  function tampil(keadaan, judul, teks, angka, game, tombol, jalan) {
+    document.body.dataset.keadaan = keadaan;
     el('judul').textContent = judul; el('teks').textContent = teks; el('angka').textContent = angka || ''; el('angka').hidden = !angka;
     el('game').hidden = !(game && /Android/i.test(navigator.userAgent)); el('game').querySelector('b').textContent = k[4];
     var y = el('yakin'); y.hidden = !tombol; y.querySelector('b').textContent = tombol || ''; y.onclick = jalan || null;
   }
   function antar() {
-    tampil(k[0], k[1]);
+    tampil('tunggu', k[0], k[1]);
     fetch(el('isi').dataset.pintu, { method: 'POST', body: new URLSearchParams(kirim), credentials: 'omit' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
-      if (j.hasil === 'done') return tampil(k[2], k[3], '', true);
-      if (j.hasil === 'ask') return tampil(k[5], k[6].replace('{0}', j.perangkat || k[13]), j.nomor, false, k[7], function () { kirim.yakin = '1'; antar(); });
-      tampil(k[8], k[9], '', true);
-    }).catch(function () { tampil(k[10], k[11], '', false, k[12], antar); });
+      if (j.hasil === 'done') return tampil('masuk', k[2], k[3], '', true);
+      if (j.hasil === 'ask') return tampil('tanya', k[5], k[6].replace('{0}', j.perangkat || k[13]), j.nomor, false, k[7], function () { kirim.yakin = '1'; antar(); });
+      tampil('gagal', k[8], k[9], '', true);
+    }).catch(function () { tampil('gagal', k[10], k[11], '', false, k[12], antar); });
   }
   antar();
 })();
