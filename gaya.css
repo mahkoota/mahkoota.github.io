@@ -332,7 +332,7 @@ footer img { width: 240px; }
 @media (max-width: 1100px) {
   .unduh { grid-template-columns: repeat(2, 1fr); }
   .ratu { height: min(44svh, 46vw); }
-  .pita { grid-area: 3 / 2; align-self: center; flex-wrap: wrap; gap: 8px 14px; max-width: 330px; }
+  .pita { grid-area: 3 / 2; align-self: center; flex-wrap: wrap; gap: 8px 14px; width: 318px; }
   .pas { grid-template-columns: 1fr; }
   .rampasan { max-width: 430px; order: -1; }
   .musim::before { background: linear-gradient(#1c2110, #1c211033 12%, #1c211080 50%, #1c2110f2 84%, #1c2110); }
@@ -372,7 +372,7 @@ footer img { width: 240px; }
   .kepala h1 { width: min(330px, 84vw); }
   .ajakan { margin-top: 8px; font-size: 16.5px; }
   .ratu { height: auto; width: min(62vw, 270px); margin: 20px 0 0; }
-  .pita { order: 2; align-self: stretch; flex-wrap: nowrap; max-width: none; gap: 10px; margin-top: 30px; padding: 13px 14px 18px 102px; text-align: left; }
+  .pita { order: 2; align-self: stretch; flex-wrap: nowrap; width: auto; gap: 10px; margin-top: 30px; padding: 13px 14px 18px 102px; text-align: left; }
   .pita img { left: 10px; width: 88px; }
   .pita b { font-size: 21px; } .pita small { font-size: 14px; } .pita em { margin-left: auto; font-size: 22px; }
   .unduh { position: relative; align-self: stretch; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: -14px; }
