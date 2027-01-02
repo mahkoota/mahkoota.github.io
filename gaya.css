@@ -50,9 +50,11 @@ a.tombol:active, button.tombol:active { transform: translateY(3px); box-shadow: 
 .unduh .tombol, .belum { --isi: #3a2205f2; --bibir: #201202; color: var(--krim); }
 .unduh .tombol svg { fill: var(--emas); }
 .unduh a.tombol:hover { --isi: #543408; }
-.unduh:not([class*="alat-"]) a.tombol, .alat-1 a.tombol:nth-child(1), .alat-2 a.tombol:nth-child(2), .alat-3 a.tombol:nth-child(3), .alat-4 a.tombol:nth-child(4) { --isi: var(--emas); --bibir: #d99a12; color: var(--cokelat); }
-.unduh:not([class*="alat-"]) a.tombol svg, .alat-1 a:nth-child(1) svg, .alat-2 a:nth-child(2) svg, .alat-3 a:nth-child(3) svg, .alat-4 a:nth-child(4) svg { fill: currentColor; }
-.unduh:not([class*="alat-"]) a.tombol:hover, .alat-1 a.tombol:nth-child(1):hover, .alat-2 a.tombol:nth-child(2):hover, .alat-3 a.tombol:nth-child(3):hover, .alat-4 a.tombol:nth-child(4):hover { --isi: #ffd65e; }
+@media (min-width: 701px) {
+  .unduh:not([class*="alat-"]) a.tombol, .alat-1 a.tombol:nth-child(1), .alat-2 a.tombol:nth-child(2), .alat-3 a.tombol:nth-child(3), .alat-4 a.tombol:nth-child(4) { --isi: var(--emas); --bibir: #d99a12; color: var(--cokelat); }
+  .unduh:not([class*="alat-"]) a.tombol svg, .alat-1 a:nth-child(1) svg, .alat-2 a:nth-child(2) svg, .alat-3 a:nth-child(3) svg, .alat-4 a:nth-child(4) svg { fill: currentColor; }
+  .unduh:not([class*="alat-"]) a.tombol:hover, .alat-1 a.tombol:nth-child(1):hover, .alat-2 a.tombol:nth-child(2):hover, .alat-3 a.tombol:nth-child(3):hover, .alat-4 a.tombol:nth-child(4):hover { --isi: #ffd65e; }
+}
 .belum, .belum small { color: var(--pudar); }
 
 /* Season Babad Alas */
