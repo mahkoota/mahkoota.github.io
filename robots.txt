@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://mahkoota.github.io/sitemap.xml
